@@ -28,44 +28,48 @@ interface FeaturedTestimonialProps {
 }
 
 const testimonials = [
+
   {
-    content: "Ramzan is great! He is very skillful and fast learner, just what you need in a developer.",
-    author: "Mohammed Swellam",
-    role: "CEO",
-    company: "Geeky Air",
+    content: "I have worked with Shekhani over the past year, and he is one of the most talented and hardworking people I have ever had the chance to work with. You could give him any problem, and he would find a way to crack it. He has developed strong expertise in machine learning applications, especially in customer growth-related areas, and beyond that, he is a true multiplier for any team he joins.",
+    author: "Ceren Gokoglu",
+    role: "Head of AI Acceleration Office",
+    company: "Careem",
     rating: 5,
-    project: "Events based Web App",
-    avatar: "MS",
+    project: "Machine Learning Applications",
+    avatar: "CG",
     featured: true
   },
-  {
-    content: "Ramzan produced some really amazing work on the backend. He demonstrated his proficiency and efficiency by using Node.js and Javascript to successfully import a very large dataset into a MySQL database.",
-    author: "Arnel Bisnar",
-    role: "Product Manager",
-    company: "Solid Lift Parts Inc",
-    rating: 5,
-    project: "Backend Development",
-    avatar: "AB"
-  },
-  {
-    content: "It's been great to work with him! Fast, active and hardworking! Ramzan architected checkersvip.com from ground up with great attention to detail and great design. He is a great team player and a great developer.",
-    author: "Gilberto Cisneros",
-    role: "CEO",
-    company: "Checkersvip.com",
-    rating: 5,
-    project: "JavaScript Applications",
-    avatar: "MR"
-  },
-  {
-    content: "We had a fantastic experience working with him on a recent project. He consistently delivered high-quality work, showed exceptional attention to detail, and communicated effectively throughout the process.",
-    author: "Jacek Jllaskowski",
-    role: "Project Manger ",
-    company: "Golem",
-    rating: 5,
-    project: "Full Stack Development",
-    avatar: "ED"
-  },
+  
 
+  {
+    content: "Ahmed is beyond talented out of all the developers I've worked with on Fiverr. His ability to understand complex requirements and deliver high-quality solutions on time is exceptional. Not only is he technically gifted, but his professionalism and communication skills make working with him an absolute pleasure. He took ownership of the project from day one and showed great dedication in every aspect of the development process.",
+    author: "Anthoni Styve",
+    role: "CEO & Co-Founder",
+    company: "Akcru",
+    rating: 5,
+    project: "Akcru Development",
+    avatar: "AS"
+  },
+  {
+    content: "For the last year, Ahmed provided great support building our growth engine. He was proactively picking up tasks connecting data science and business knowledge. Until his last day, he was pushing for testing different models to estimate customer churn. It was great to see how he built the business and tech knowledge during the journey.",
+    author: "Hani Almousli",
+    role: "Director Data Science",
+    company: "Careem",
+    rating: 5,
+    project: "Customer Growth Engine",
+    avatar: "HA"
+  },
+  {
+    content: "I worked with Ahmed as part of the AI Acceleration Office at Careem where his contributions have had a great impact on the initiatives he has directly worked on as well as wider deliveries of the team. Ahmed is proactive, knowledgeable and has the right set of skills in AI, ML and engineering to solve problems and implement solutions. He collaborated well with the team and was always keen on learning and contributing.",
+    author: "Vinit Jadhav",
+    role: "Senior Manager - Data Science",
+    company: "Careem",
+    rating: 5,
+    project: "AI Acceleration Office Team",
+    avatar: "VJ"
+  }
+ 
+  
 ];
 
 const TestimonialCard = ({ testimonial, index, isHovered, onHover }: TestimonialCardProps) => {

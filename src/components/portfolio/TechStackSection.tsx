@@ -41,11 +41,11 @@ const techStackData: Record<string, TechItem[]> = {
       yearsUsed: 3
     },
     {
-      name: "Django",
-      icon: "material-icon-theme:django",
-      level: "Intermediate",
+      name: "FastAPI",
+      icon: "devicon:python",
+      level: "Expert",
       category: "Backend",
-      description: "High-level Python web framework",
+      description: "Modern, fast web framework for Python based on Starlette",
       yearsUsed: 2
     },
     {
@@ -54,7 +54,7 @@ const techStackData: Record<string, TechItem[]> = {
       level: "Intermediate",
       category: "Backend",
       description: "Query language for APIs",
-      yearsUsed: 2
+      yearsUsed: 1
     },
     {
       name: "Socket.io",
@@ -62,7 +62,7 @@ const techStackData: Record<string, TechItem[]> = {
       level: "Intermediate",
       category: "Backend",
       description: "Real-time bidirectional event-based communication",
-      yearsUsed: 2
+      yearsUsed: 1
     },
   ],
   "Frontend": [
@@ -106,14 +106,7 @@ const techStackData: Record<string, TechItem[]> = {
       description: "Utility-first CSS framework for rapid UI development",
       yearsUsed: 3
     },
-    {
-      name: "Flutter",
-      icon: "devicon:flutter",
-      level: "Intermediate",
-      category: "Frontend",
-      description: "Cross-platform mobile app development",
-      yearsUsed: 2
-    },
+    
   ],
   "Database": [
     {
@@ -233,16 +226,16 @@ const techStackData: Record<string, TechItem[]> = {
       yearsUsed: 2
     },
     {
-      // vector database
       name: "Vector Database",
       icon: "ph:vector-three-duotone",
       level: "Intermediate",
       category: "AI & Integration",
       description: "Vector database for storing and querying embeddings",
       yearsUsed: 1
-    }
+    },
   ],
 };
+
 
 export default function TechStackSection() {
   const [activeCategory, setActiveCategory] = useState<string>("All");

@@ -20,199 +20,72 @@ type Certificate = {
   certificatePreview: string;
   providerIconSize: number;
   platformIconSize: number;
+  platformLogo?: string;
 };
 
 const certifications: Certificate[] = [
   {
-    title: "DevOps Essentials",
-    provider: "IBM",
-    platform: "Coursera",
-    issued: "November 2023",
-    credentialId: "P67DLWJP2GL7",
-    skills: ["Continuous Integration", "DevOps", "Product Development", "IaaC"],
-    providerIcon: "lineicons:ibm",
-    platformIcon: "logos:coursera",
-    color: "from-blue-500 to-blue-600",
-    certificatePreview: "/certificates/P67DLWJP2GL7_DEVOPS.png",
+    title: "Nvidia Fundamentals of Deep Learning",
+    provider: "NVIDIA",
+    platform: "NVIDIA",
+    issued: "March 2022",
+    credentialId: "1c852a396c60434eafff2e48e653fa14",
+    skills: ["Deep Learning", "Machine Learning", "AI"],
+    providerIcon: "logos:nvidia",
+    platformIcon: "logos:nvidia",
+    color: "from-green-500 to-teal-600",
+    certificatePreview: "/certificates/nvidia-fundamentals-deep-learning.png",
     providerIconSize: 64,
-    platformIconSize: 88
+    platformIconSize: 88,
   },
   {
-    title: "Git and GitHub Essentials",
-    provider: "IBM",
-    platform: "Coursera",
-    issued: "January 2023",
-    credentialId: "YYQL3U4QAZJF",
-    skills: ["Version Control", "Git", "GitHub", "GitLab", "Open Source"],
-    providerIcon: "lineicons:ibm",
-    platformIcon: "logos:coursera",
-    color: "from-blue-500 to-blue-600",
-    certificatePreview: "/certificates/ YYQL3U4QAZJF_GIT_GITHUB.png",
+    title: "IELTS Band 7.5",
+    provider: "Cambridge English",
+    platform: "Cambridge English",
+    issued: "Sep 2024",
+    credentialId: "24PK501193SHEA363A",
+    skills: ["English", "Communication"],
+    providerIcon: "logos:cambridge",
+    platformIcon: "logos:cambridge",
+    color: "from-red-500 to-yellow-600",
+    certificatePreview: "/certificates/ielts-7-5.png",
     providerIconSize: 64,
-    platformIconSize: 88
+    platformIconSize: 88,
+    platformLogo: "cambridge.png",
   },
   {
-    title: "Web Development with HTML, CSS, JavaScript Essentials",
-    provider: "IBM",
-    platform: "Coursera",
-    issued: "January 2023",
-    credentialId: "3UPD6SABRD3B",
-    skills: ["IBM Cloud", "HTML", "CSS", "Full-Stack Development"],
-    providerIcon: "lineicons:ibm",
-    platformIcon: "logos:coursera",
-    color: "from-blue-500 to-blue-600",
-    certificatePreview: "/certificates/3UPD6SABRD3B_INTRO_WEB.png",
-    providerIconSize: 64,
-    platformIconSize: 88
-  },
-  {
-    title: "Introduction to Cloud Computing",
-    provider: "IBM",
-    platform: "Coursera",
-    issued: "January 2023",
-    credentialId: "verified-credly",
-    skills: ["Container", "IaaS", "IBM Cloud", "Architecture", "Cloud Computing", "PaaS", "DevOps"],
-    providerIcon: "lineicons:ibm",
-    platformIcon: "logos:coursera",
-    color: "from-blue-500 to-blue-600",
-    certificatePreview: "/certificates/EXFQ7QMJYUQQ_AWS.png",
-    providerIconSize: 64,
-    platformIconSize: 88
-  },
-
-  {
-    title: "Introduction to Databases for Back-End Development",
-    provider: "Meta",
-    platform: "Coursera",
-    issued: "February 2023",
-    credentialId: "5FNQEGLH78UD",
-    skills: ["Database Design", "SQL", "Backend Development", "Data Management"],
-    providerIcon: "logos:meta-icon",
-    platformIcon: "logos:coursera",
+    title: "How to Talk to Anyone (Blinkist Summary)",
+    provider: "LinkedIn",
+    platform: "LinkedIn",
+    issued: "Jul 2023",
+    credentialId: "cf993fbe25c870dbc0a5b8228461b62f9d5c67622f32cf0a11808596fcfd719a",
+    skills: ["Content Creation", "English", "Interpersonal Skills"],
+    providerIcon: "logos:linkedin",
+    platformIcon: "logos:linkedin",
     color: "from-blue-500 to-purple-600",
-    certificatePreview: "/certificates/5FNQEGLH78UD_DATABASES_FOR_BACKEND.png",
+    certificatePreview: "/certificates/how-to-talk-to-anyone.png",
     providerIconSize: 64,
-    platformIconSize: 88
-  },
-
-  {
-    title: "Introduction to Back-End Development",
-    provider: "Meta",
-    platform: "Coursera",
-    issued: "January 2023",
-    credentialId: "2Y8NRQC5MP96",
-    skills: ["Backend Development", "APIs", "Server-Side Programming", "Web Development"],
-    providerIcon: "logos:meta-icon",
-    platformIcon: "logos:coursera",
-    color: "from-blue-500 to-purple-600",
-    certificatePreview: "/certificates/2Y8NRQC5MP96_INTRO_BE.png",
-    providerIconSize: 64,
-    platformIconSize: 88
+    platformIconSize: 88,
   },
   {
-    title: "Django Web Framework",
-    provider: "Meta",
-    platform: "Coursera",
-    issued: "February 2023",
-    credentialId: "3YRA842UKERB",
-    skills: ["Django", "Python", "Web Framework", "MVC Architecture"],
-    providerIcon: "logos:meta-icon",
-    platformIcon: "logos:coursera",
-    color: "from-blue-500 to-purple-600",
-    certificatePreview: "/certificates/3YRA842UKERB_DJANGO.png",
-    providerIconSize: 64,
-    platformIconSize: 88
-  },
-  {
-    title: "Programming in Python",
-    provider: "Meta",
-    platform: "Coursera",
-    issued: "January 2023",
-    credentialId: "2AUUVS958L5Y",
-    skills: ["Python", "Programming", "Data Structures", "Algorithms"],
-    providerIcon: "logos:meta-icon",
-    platformIcon: "logos:coursera",
-    color: "from-blue-500 to-purple-600",
-    certificatePreview: "/certificates/2AUUVS958L5Y_PYTHON.png",
-    providerIconSize: 64,
-    platformIconSize: 88
-  },
-
-  {
-    title: "Version Control",
-    provider: "Meta",
-    platform: "Coursera",
-    issued: "January 2023",
-    credentialId: "BLGJKHN6UTSF",
-    skills: ["Git", "Version Control", "Collaboration", "Software Development"],
-    providerIcon: "logos:meta-icon",
-    platformIcon: "logos:coursera",
-    color: "from-blue-500 to-purple-600",
-    certificatePreview: "/certificates/BLGJKHN6UTSF_version_control.png",
-    providerIconSize: 64,
-    platformIconSize: 88
-  },
-  {
-    title: "Introduction to Databases",
-    provider: "Meta",
-    platform: "Coursera",
-    issued: "February 2023",
-    credentialId: "N9LJFAWZXTMA",
-    skills: ["Database Fundamentals", "SQL", "Data Management", "Database Design"],
-    providerIcon: "logos:meta-icon",
-    platformIcon: "logos:coursera",
-    color: "from-blue-500 to-purple-600",
-    certificatePreview: "/certificates/N9LJFAWZXTMA_DATABASES.png",
-    providerIconSize: 64,
-    platformIconSize: 88
-  },
-  {
-    title: "AWS Cloud Technical Essentials",
-    provider: "Amazon Web Services",
-    platform: "Coursera",
-    issued: "February 2023",
-    credentialId: "EXFQ7QMJYUQQ",
-    skills: ["AWS", "Cloud Computing", "EC2", "S3", "IAM", "VPC"],
-    // providerIcon: "logos:aws",
-    providerIcon: "skill-icons:aws-dark",
-    platformIcon: "logos:coursera",
-    color: "from-orange-500 to-red-600 text-black dark:text",
-    certificatePreview: "/certificates/EXFQ7QMJYUQQ_AWS.png",
-    providerIconSize: 44,
-    platformIconSize: 88
-  },
-  {
-    title: "Foundations: Data, Data, Everywhere",
-    provider: "Google",
-    platform: "Coursera",
-    issued: "November 2022",
-    credentialId: "6RUAYHXFV5XZ",
-    skills: ["Data Analysis", "Data Management", "Statistical Analysis"],
+    title: "Google Ads (Adwords)",
+    provider: "Udemy",
+    platform: "Google",
+    issued: "2022",
+    credentialId: "UC-672c82c6-7882-425c-ac59-061026e2aa22",
+    skills: ["Google Ads", "Digital Marketing", "AdWords"],
     providerIcon: "logos:google",
-    platformIcon: "logos:coursera",
-    color: "from-indigo-500 to-purple-600",
-    certificatePreview: "/certificates/6RUAYHXFV5XZ_Foundations_data.png",
+    platformIcon: "logos:udemy",
+    color: "from-orange-500 to-yellow-600",
+    certificatePreview: "/certificates/google-ads-2022.png",
     providerIconSize: 64,
-    platformIconSize: 88
+    platformIconSize: 88,
   },
-  {
-    title: "Databases with SQL",
-    provider: "CS50",
-    platform: "HarvardX",
-    issued: "May 2025",
-    credentialId: "d7be6646-4c57-431e-88a9-ad7b882864e3",
-    skills: ["SQL", "Database", "Data Management", "Data Analysis"],
-    providerIcon: "fa-solid:university",
-    platformIcon: "simple-icons:edx",
-    color: "from-indigo-500 to-purple-600",
-    certificatePreview: "/certificates/CS50_SQL.png",
-    providerIconSize: 44,
-    platformIconSize: 44
-  }
 ];
 
 export default function CertificationsSection() {
-  const [selectedCertificate, setSelectedCertificate] = useState<Certificate | null>(null);
+  const [selectedCertificate, setSelectedCertificate] =
+    useState<Certificate | null>(null);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -306,25 +179,45 @@ export default function CertificationsSection() {
                 whileHover={{
                   y: -8,
                   scale: 1.02,
-                  transition: { duration: 0.3, ease: "easeOut" }
+                  transition: { duration: 0.3, ease: "easeOut" },
                 }}
                 className="group h-full"
               >
                 <div className="h-full bg-white/70 dark:bg-gray-900/50 backdrop-blur-sm rounded-2xl border border-gray-300 dark:border-gray-800 hover:border-gray-400 dark:hover:border-gray-600 transition-all duration-300 overflow-hidden">
-
                   {/* Header with gradient - keeping this as requested */}
-                  <div className={`h-20 flex items-center justify-between bg-slate-100 dark:bg-slate-900 px-4 ${cert.color} relative overflow-hidden`}>
+                  <div
+                    className={`h-20 flex items-center justify-between bg-slate-100 dark:bg-slate-900 px-4 ${cert.color} relative overflow-hidden`}
+                  >
                     <div className="flex items-center justify-end mr-4 gap-1">
-                      <Icon icon={cert.providerIcon} className="" width={cert.providerIconSize} height={cert.providerIconSize} />
-                      <span className="text-black dark:text-white text-sm font-bold">×</span>
-                      <Icon icon={cert.platformIcon} className="" width={cert.platformIconSize} height={cert.platformIconSize} />
+                      {cert.platformLogo ? (
+                        <img
+                          src={"logos/" + cert.platformLogo}
+                          alt={cert.platform} // Add a descriptive alt text
+                          width={cert.platformIconSize}
+                          height={cert.platformIconSize}
+                        />
+                      ) : (
+                        <Icon
+                          icon={cert.platformIcon}
+                          className=""
+                          width={cert.platformIconSize}
+                          height={cert.platformIconSize}
+                        />
+                      )}
                     </div>
                     <div className="flex items-center justify-start gap-0">
                       <div className="relative w-8 h-8 rounded-lg flex items-center justify-center">
                         <div className="absolute top-1/5 left-1/4 w-1/2 h-1/2 bg-white rounded-lg -z-0"></div>
-                        <Icon icon="solar:verified-check-bold" className="text-blue-500 z-10" width={26} height={26} />
+                        <Icon
+                          icon="solar:verified-check-bold"
+                          className="text-blue-500 z-10"
+                          width={26}
+                          height={26}
+                        />
                       </div>
-                      <span className="text-blue-500 text-sm font-medium">Verified</span>
+                      <span className="text-blue-500 text-sm font-medium">
+                        Verified
+                      </span>
                     </div>
                   </div>
 
@@ -342,24 +235,51 @@ export default function CertificationsSection() {
                     <div className="space-y-3 mb-6 bg-gray-50/50 dark:bg-gray-800/30 rounded-xl p-4 border border-gray-200/50 dark:border-gray-700/30">
                       <div className="flex items-center gap-3 text-sm">
                         <div className="w-5 h-5 bg-gradient-to-r from-blue-500 to-blue-600 rounded-md flex items-center justify-center">
-                          <Icon icon="solar:buildings-2-bold" className="text-white" width={12} height={12} />
+                          <Icon
+                            icon="solar:buildings-2-bold"
+                            className="text-white"
+                            width={12}
+                            height={12}
+                          />
                         </div>
-                        <span className="text-gray-600 dark:text-gray-400 font-medium">Provider:</span>
-                        <span className="font-semibold text-gray-900 dark:text-white">{cert.provider}</span>
+                        <span className="text-gray-600 dark:text-gray-400 font-medium">
+                          Provider:
+                        </span>
+                        <span className="font-semibold text-gray-900 dark:text-white">
+                          {cert.provider}
+                        </span>
                       </div>
                       <div className="flex items-center gap-3 text-sm">
                         <div className="w-5 h-5 bg-gradient-to-r from-purple-500 to-purple-600 rounded-md flex items-center justify-center">
-                          <Icon icon="solar:monitor-smartphone-bold" className="text-white" width={12} height={12} />
+                          <Icon
+                            icon="solar:monitor-smartphone-bold"
+                            className="text-white"
+                            width={12}
+                            height={12}
+                          />
                         </div>
-                        <span className="text-gray-600 dark:text-gray-400 font-medium">Platform:</span>
-                        <span className="font-semibold text-blue-600 dark:text-blue-400">{cert.platform}</span>
+                        <span className="text-gray-600 dark:text-gray-400 font-medium">
+                          Platform:
+                        </span>
+                        <span className="font-semibold text-blue-600 dark:text-blue-400">
+                          {cert.platform}
+                        </span>
                       </div>
                       <div className="flex items-center gap-3 text-sm">
                         <div className="w-5 h-5 bg-gradient-to-r from-green-500 to-green-600 rounded-md flex items-center justify-center">
-                          <Icon icon="solar:calendar-bold" className="text-white" width={12} height={12} />
+                          <Icon
+                            icon="solar:calendar-bold"
+                            className="text-white"
+                            width={12}
+                            height={12}
+                          />
                         </div>
-                        <span className="text-gray-600 dark:text-gray-400 font-medium">Issued:</span>
-                        <span className="font-semibold text-gray-700 dark:text-gray-300">{cert.issued}</span>
+                        <span className="text-gray-600 dark:text-gray-400 font-medium">
+                          Issued:
+                        </span>
+                        <span className="font-semibold text-gray-700 dark:text-gray-300">
+                          {cert.issued}
+                        </span>
                       </div>
                     </div>
 
@@ -367,7 +287,12 @@ export default function CertificationsSection() {
                     <div className="mb-6">
                       <div className="flex items-center gap-2 mb-3">
                         <div className="w-4 h-4 bg-gradient-to-r from-amber-500 to-orange-500 rounded-md flex items-center justify-center">
-                          <Icon icon="solar:star-bold" className="text-white" width={10} height={10} />
+                          <Icon
+                            icon="solar:star-bold"
+                            className="text-white"
+                            width={10}
+                            height={10}
+                          />
                         </div>
                         <h4 className="text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wide">
                           Skills Validated
@@ -386,20 +311,7 @@ export default function CertificationsSection() {
                     </div>
 
                     {/* Credential ID */}
-                    <div className="flex items-center justify-between pt-4 border-t border-gray-200/60 dark:border-gray-700/50">
-                      <Link
-                        href={`https://www.coursera.org/verify/${cert.credentialId}`}
-                        target="_blank"
-                      // rel="noopener noreferrer"
-                      >
-                        <div className="flex items-center gap-2">
-                          <Icon icon="solar:arrow-right-up-bold" className="text-green-500" width={14} height={14} />
-                          <span className="text-xs text-gray-500 dark:text-gray-400 font-medium">
-                            ID: <span className="text-gray-700 dark:text-gray-300 font-mono">{cert.credentialId}</span>
-                          </span>
-                          <Icon icon="solar:link-bold" className="text-gray-500" width={14} height={14} />
-                        </div>
-                      </Link>
+                    <div className="flex items-center justify-center pt-4 border-t border-gray-200/60 dark:border-gray-700/50">
                       <button
                         className="flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 rounded-lg border border-blue-200/60 dark:border-blue-700/50 hover:border-blue-300/80 dark:hover:border-blue-600/70 hover:from-blue-100 hover:to-blue-200 dark:hover:from-blue-800/30 dark:hover:to-blue-700/30 transition-all duration-300 text-xs font-medium shadow-sm hover:shadow-md"
                         onClick={() => setSelectedCertificate(cert)}
@@ -428,15 +340,25 @@ export default function CertificationsSection() {
             >
               <div className="flex items-center gap-3">
                 <div className="p-2 bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl shadow-md">
-                  <Icon icon="solar:star-outline" className="text-white" width={18} height={18} />
+                  <Icon
+                    icon="solar:star-outline"
+                    className="text-white"
+                    width={18}
+                    height={18}
+                  />
                 </div>
                 <span className="text-blue-700 dark:text-blue-300 text-sm md:text-base font-semibold">
-                  13 Professional Certifications
+                  4+ Professional Certifications
                 </span>
               </div>
               <div className="w-px h-6 bg-gradient-to-b from-blue-300/50 via-purple-300/50 to-blue-300/50"></div>
               <div className="flex items-center gap-3">
-                <Icon icon="solar:verified-check-bold" className="text-blue-500" width={22} height={22} />
+                <Icon
+                  icon="solar:verified-check-bold"
+                  className="text-blue-500"
+                  width={22}
+                  height={22}
+                />
                 <span className="text-gray-600 dark:text-gray-400 text-sm md:text-base font-medium">
                   Verified by Industry Leaders
                 </span>
@@ -471,7 +393,8 @@ export default function CertificationsSection() {
                     {selectedCertificate.title}
                   </h3>
                   <p className="text-gray-600 dark:text-gray-400 text-sm md:text-base">
-                    {selectedCertificate.provider} • {selectedCertificate.issued}
+                    {selectedCertificate.provider} •{" "}
+                    {selectedCertificate.issued}
                   </p>
                 </div>
                 <motion.button
@@ -480,7 +403,12 @@ export default function CertificationsSection() {
                   onClick={() => setSelectedCertificate(null)}
                   className="p-3 hover:bg-gray-100/80 dark:hover:bg-gray-800/80 rounded-xl transition-all duration-300 border border-gray-200/50 dark:border-gray-700/50"
                 >
-                  <Icon icon="solar:close-outline" className="text-gray-500" width={20} height={20} />
+                  <Icon
+                    icon="solar:close-outline"
+                    className="text-gray-500"
+                    width={20}
+                    height={20}
+                  />
                 </motion.button>
               </div>
 
@@ -493,7 +421,7 @@ export default function CertificationsSection() {
                     width={800}
                     height={600}
                     className="w-full h-auto"
-                    style={{ objectFit: 'contain' }}
+                    style={{ objectFit: "contain" }}
                   />
                 </div>
               </div>
@@ -501,7 +429,10 @@ export default function CertificationsSection() {
               {/* Modal Footer */}
               <div className="flex items-center justify-between p-6 border-t border-gray-200/50 dark:border-gray-700/50 backdrop-blur-sm">
                 <div className="text-sm text-gray-600 dark:text-gray-400 font-medium">
-                  Credential ID: <span className="text-gray-800 dark:text-gray-200">{selectedCertificate.credentialId}</span>
+                  Credential ID:{" "}
+                  <span className="text-gray-800 dark:text-gray-200">
+                    {selectedCertificate.credentialId}
+                  </span>
                 </div>
                 <div className="flex gap-3">
                   <motion.button
@@ -510,7 +441,12 @@ export default function CertificationsSection() {
                     onClick={() => setSelectedCertificate(null)}
                     className="px-4 py-2 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white rounded-xl transition-all duration-300 flex items-center gap-2 shadow-lg hover:shadow-xl border border-red-500/50"
                   >
-                    <Icon icon="solar:close-circle-bold" className="text-white" width={20} height={20} />
+                    <Icon
+                      icon="solar:close-circle-bold"
+                      className="text-white"
+                      width={20}
+                      height={20}
+                    />
                     Close
                   </motion.button>
                   <motion.a
@@ -531,4 +467,4 @@ export default function CertificationsSection() {
       </AnimatePresence>
     </>
   );
-} 
+}

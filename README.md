@@ -1,4 +1,4 @@
-# 🚀 Muhammad Ramazan - Portfolio
+# 🚀 Ahmed Tahir Shekhani - Portfolio
 
 A stunning, modern portfolio website built with cutting-edge technologies and beautiful animations inspired by Aceternity UI design principles.
 
@@ -80,7 +80,7 @@ A stunning, modern portfolio website built with cutting-edge technologies and be
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/lightify97/portfolio.git
+   git clone https://github.com/ahmedtahirshekhani/portfolio.git
    cd portfolio
    ```
 
@@ -248,16 +248,16 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ## 🤝 Contributing
 
-Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/lightify97/portfolio/issues).
+Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/ahmedtahirshekhani/portfolio/issues).
 
 ## 👨‍💻 Author
 
-**Muhammad Ramazan**
+**Ahmed Tahir Shekhani**
 
-- Portfolio: [https://mramazan.dev](https://mramazan.dev)
-- GitHub: [@lightify97](https://github.com/lightify97)
-- LinkedIn: [LinkedIn](https://linkedin.com/in/m-ramazan)
-- Email: mramazan1@yahoo.com
+- Portfolio: [https://ahmedtahir.me](https://ahmedtahir.me)
+- GitHub: [@lightify97](https://github.com/ahmedtahirshekhani)
+- LinkedIn: [LinkedIn](https://www.linkedin.com/in/ahmedtahirshekhani)
+- Email: ahmedtahir.developer@gmail.com
 
 ## 🙏 Acknowledgments
 

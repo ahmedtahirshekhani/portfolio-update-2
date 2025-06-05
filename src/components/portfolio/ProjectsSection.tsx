@@ -7,72 +7,95 @@ import SectionHeader from "./SectionHeader";
 
 const projects = [
   {
-    title: "Checkersvip.com",
-    subtitle: "Professional Online Checkers Platform",
-    description: "A comprehensive multiplayer American checkers platform designed for competitive play with real-time communication capabilities. Currently undergoing official recognition process with the American Checkers Federation (ACF).",
+    title: "AKCRU - Multifarious Streaming Platform",
+    subtitle: "Real-Time Video Streaming and Networking Platform",
+    description: "A scalable real-time video streaming platform for meetings, messaging, and community interactions. Integrated meeting and community features with customizable video APIs for low-latency performance and real-time communication.",
     features: [
-      "Real-time multiplayer gameplay with WebSocket technology",
-      "Advanced drag-and-drop game mechanics using DnDKit",
-      "Live chat system with emoji support and moderation",
-      "Player ranking and tournament management system",
-      "Spectator mode with real-time game observation",
-      "Mobile-responsive design for cross-platform play",
-      "Game replay and analysis tools",
-      "Social features including friend lists and challenges"
+      "Real-time video streaming with low-latency performance",
+      "Customizable user roles and session management",
+      "Group video calls and individual streaming",
+      "Chat and messaging features integrated",
+      "Enhanced security with Castle.io and 2FA/OTP authentication",
+      "Dynamic session management for different use cases",
+      "Comprehensive user feedback and review system",
+      "Scalable backend using Supabase and Firebase"
     ],
     deliverables: [
-      "Fully functional web application deployed on production",
-      "Real-time multiplayer game engine",
-      "User authentication and profile management",
-      "Admin dashboard for game moderation",
-      "Tournament management system",
-      "Mobile-optimized responsive interface",
-      "Integration with payment systems for premium features"
+      "Fully functional real-time video streaming platform",
+      "Customizable video APIs with 100ms latency",
+      "User management system with dynamic roles",
+      "Security enhancements including 2FA",
+      "Mobile-responsive web interface for cross-device usage",
+      "Advanced chat and messaging integration",
+      "Scalable backend architecture using Firebase and Supabase",
+      "Detailed analytics and performance tracking dashboards"
     ],
-    tech: ["Next.js", "NextUI", "Tailwind CSS", "DnDKit", "Fastify", "Redis", "Socket.io", "PostgreSQL", "Prisma", "JWT Authentication", "Stripe API"],
-    github: "https://github.com",
-    live: "https://checkersvip.com",
+    tech: ["React Native", "Node.js", "Express.js", "Supabase", "Firebase", "100ms Video API", "Castle.io", "Tailwind CSS", "WebRTC", "JWT Authentication"],
+    live: "https://akcru.com",
     gradient: "from-blue-500 to-cyan-500",
     status: "Live",
     category: "Web Application",
     highlight: "Featured",
-    timeline: "6 months",
-    clientType: "Gaming Industry"
+    timeline: "12 months",
+    clientType: "Streaming & Video Industry"
   },
   {
-    title: "AskRudy.ai",
-    subtitle: "AI-Powered Document Intelligence Platform",
-    description: "An advanced RAG-based AI chatbot that revolutionizes document interaction through multilingual translation and intelligent conversation capabilities. Features cutting-edge OpenAI multimodal technology for screenshot analysis and real-time text translation.",
+    title: "Autonomous Trading Bot",
+    subtitle: "AI-Powered Stock Trading Bot",
+    description: "An intelligent stock trading bot designed to automatically analyze market trends and make trades using machine learning algorithms. Integrated with real-time stock data and built for continuous learning to improve predictions over time.",
     features: [
-      "RAG (Retrieval-Augmented Generation) architecture for accurate responses",
-      "Multi-format document support (PDF, DOCX, TXT, images)",
-      "OpenAI GPT-4 Vision integration for screenshot analysis",
-      "Real-time multilingual translation (50+ languages)",
-      "Intelligent document chunking and vector embeddings",
-      "Conversational AI with context-aware responses",
-      "Document highlighting and annotation tools",
-      "Export capabilities for translations and summaries",
-      "Collaborative workspace for team document analysis"
+      "Uses machine learning algorithms to analyze stock market trends",
+      "Predicts stock price movements based on historical data",
+      "Automatically executes trades based on market conditions",
+      "Real-time stock data integration and analysis",
+      "Dynamic risk management and portfolio optimization",
+      "Modular architecture for future feature extensions",
+      "Optimized performance for high-frequency trading scenarios"
     ],
     deliverables: [
-      "Production-ready AI chatbot platform",
-      "Document processing pipeline with OCR capabilities",
-      "Multi-language translation engine",
-      "User dashboard with document management",
-      "Subscription management with Stripe integration",
-      "API documentation and integration guides",
-      "Mobile-responsive Progressive Web App",
-      "Analytics dashboard for usage tracking"
+      "AI-powered trading bot with real-time stock analysis",
+      "Machine learning model for predicting stock price trends",
+      "Modular trading system for automatic execution of trades",
+      "Integrated with real-time market data for accuracy",
+      "Performance-optimized for high-frequency trading scenarios",
+      "Extensive backtesting system for trade strategy evaluation"
     ],
-    tech: ["Next.js", "NextUI", "Vercel AI SDK", "React-PDF", "Firebase", "LangChain", "OpenAI GPT-4", "Pinecone", "Stripe", "Tesseract.js", "PDF.js", "Zustand"],
-    github: "https://github.com",
-    live: "https://askrudy.ai",
-    gradient: "from-purple-500 to-pink-500",
+    tech: ["Python", "Flask", "Next.js", "TensorFlow", "Keras", "Scikit-learn", "MongoDB", "AWS Lambda", "Redis", "PostgreSQL"],
+    github: "https://github.com/ahmedtahirshekhani/P03-AutonomousTradingBot",
+    gradient: "from-green-500 to-teal-500",
     status: "Live",
     category: "AI Platform",
     highlight: "Featured",
-    timeline: "8 months",
-    clientType: "EdTech & Enterprise"
+    timeline: "9 months",
+    clientType: "FinTech"
+  },
+  {
+    title: "Shopify OneTag: AI-Powered Sales",
+    subtitle: "AI Plugin for Shopify Stores",
+    description: "A powerful AI plugin built for Shopify that automates the creation of product descriptions and optimizes them for SEO. Leveraging LLMs, the tool generates human-like text that improves product visibility and customer engagement.",
+    features: [
+      "Generates SEO-optimized product descriptions using LLMs",
+      "Increases store visibility and engagement with automated content",
+      "Seamless integration with Shopify for easy deployment",
+      "Customizable content templates for different product categories",
+      "Real-time product description generation based on input",
+      "Analytics dashboard for performance tracking and content optimization"
+    ],
+    deliverables: [
+      "AI-powered product description generator plugin for Shopify",
+      "Integration with Shopify stores for automated deployment",
+      "SEO-optimized content generation with LLMs",
+      "Customizable templates for generating product descriptions",
+      "Analytics dashboard for tracking SEO performance and improvements"
+    ],
+    tech: ["React", "Node.js", "OpenAI GPT", "Stripe","AWS", "Tailwind CSS"],
+    live: "https://apps.shopify.com/onetag-ai?locale=cs",
+    gradient: "from-orange-500 to-red-500",
+    status: "Live",
+    category: "AI Plugin",
+    highlight: "Featured",
+    timeline: "7 months",
+    clientType: "E-Commerce & Retail"
   }
 ];
 
@@ -269,21 +292,28 @@ export default function ProjectsSection() {
 
                     {/* Action Buttons */}
                     <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+                    {project.github && (
+                          <Link
+                            target="_blank"
+                            href={project.github}
+                            className="flex items-center justify-center gap-2 md:gap-3 px-4 py-2.5 md:px-6 md:py-3 bg-white/20 backdrop-blur-sm border border-white/30 text-white rounded-lg md:rounded-xl hover:bg-white/30 transition-all duration-300 text-sm font-medium shadow-lg hover:shadow-xl active:scale-95"
+                          >
+                            <Icon icon="solar:code-bold" width={18} height={18} className="md:w-5 md:h-5" />
+                            <span>View Repository</span>
+                          </Link>
+                     )}
+                       
+                    {project.live && (
                       <Link
-                        href={project.github}
-                        className="flex items-center justify-center gap-2 md:gap-3 px-4 py-2.5 md:px-6 md:py-3 bg-white/20 backdrop-blur-sm border border-white/30 text-white rounded-lg md:rounded-xl hover:bg-white/30 transition-all duration-300 text-sm font-medium shadow-lg hover:shadow-xl active:scale-95"
-                      >
-                        <Icon icon="solar:code-bold" width={18} height={18} className="md:w-5 md:h-5" />
-                        <span>View Repository</span>
-                      </Link>
-
-                      <Link
+                      target="_blank"
                         href={project.live}
                         className="flex items-center justify-center gap-2 md:gap-3 px-4 py-2.5 md:px-6 md:py-3 bg-white text-gray-900 rounded-lg md:rounded-xl hover:bg-gray-100 transition-all duration-300 text-sm font-medium shadow-lg hover:shadow-xl active:scale-95"
                       >
                         <Icon icon="solar:arrow-up-outline" width={18} height={18} className="md:w-5 md:h-5" />
                         <span>Live Demo</span>
                       </Link>
+                    
+                    )}
                     </div>
                   </div>
                 </div>

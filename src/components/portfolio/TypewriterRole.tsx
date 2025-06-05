@@ -11,8 +11,9 @@ export default function TypewriterRole() {
   const roles = [
     "Full Stack Developer",
     "Software Engineer",
-    "Systems Designer",
-    "AI Enthusiast"
+    "LLM Engineer",
+    "AI Engineer",
+    "MLOPs Engineer"
   ];
 
   // Typewriter effect

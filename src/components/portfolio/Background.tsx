@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 export default function Background() {
   const [isMobile, setIsMobile] = useState(false);
+  const [particles, setParticles] = useState<{ left: number; top: number }[]>([]); // To store the random positions for particles
 
   useEffect(() => {
     const checkMobile = () => {
@@ -15,6 +16,16 @@ export default function Background() {
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
+
+  useEffect(() => {
+    // Generate random particle positions only on the client side
+    const generatedParticles = Array.from({ length: isMobile ? 5 : 12 }, () => ({
+      left: Math.random() * 100,
+      top: Math.random() * 100,
+    }));
+
+    setParticles(generatedParticles);
+  }, [isMobile]);
 
   // Reduce particle count on mobile
   const particleCount = isMobile ? 5 : 12;
@@ -86,14 +97,14 @@ export default function Background() {
         />
       )}
 
-      {/* Reduced floating particles */}
-      {Array.from({ length: particleCount }).map((_, i) => (
+      {/* Floating particles */}
+      {particles.map((particle, index) => (
         <motion.div
-          key={i}
+          key={index}
           className="absolute w-1 h-1 bg-blue-400/60 rounded-full"
           style={{
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
+            left: `${particle.left}%`,
+            top: `${particle.top}%`,
             willChange: 'transform, opacity',
           }}
           animate={{
@@ -125,10 +136,10 @@ export default function Background() {
         </div>
       )}
 
-      {/* Simplified radial gradient overlay */}
+      {/* Radial gradient overlay */}
       <div className="absolute inset-0 bg-gradient-radial from-transparent via-transparent to-white/20 dark:to-black/15" />
 
-      {/* Remove noise texture on mobile for better performance */}
+      {/* Noise texture */}
       {!isMobile && (
         <div
           className="absolute inset-0 opacity-[0.01] mix-blend-overlay pointer-events-none"
@@ -139,4 +150,4 @@ export default function Background() {
       )}
     </div>
   );
-} 
+}
