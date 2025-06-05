@@ -126,7 +126,7 @@ export default function OverviewSection() {
                     I&apos;m a full-stack developer with a knack for turning coffee into code—and sometimes turning bugs into features (accidentally, of course!). I specialize in building scalable web and mobile apps using React, Next.js, TypeScript, and the magical art of cloud engineering. My superpower? Making complex problems disappear into sleek, AI-powered solutions that users actually love. 
                   </p>
                   <p className="text-sm md:text-base text-gray-700 dark:text-gray-300 leading-relaxed">
-                    Outside of work, I&apos;m either deep into the latest AI craze, contributing to open-source projects, or mentoring the next wave of developers who will eventually tell their friends, "I once got advice from a guy who built this." I&apos;m a firm believer in lifelong learning—because who wants to stop when the world of tech is evolving faster than my coffee consumption rate?
+                    Outside of work, I&apos;m either deep into the latest AI craze, contributing to open-source projects, or mentoring the next wave of developers who will eventually tell their friends, &quot;I once got advice from a guy who built this.&quot; I&apos;m a firm believer in lifelong learning—because who wants to stop when the world of tech is evolving faster than my coffee consumption rate?
                   </p>
                 </div>
 

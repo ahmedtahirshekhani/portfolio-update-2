@@ -27,8 +27,6 @@ export default function Background() {
     setParticles(generatedParticles);
   }, [isMobile]);
 
-  // Reduce particle count on mobile
-  const particleCount = isMobile ? 5 : 12;
 
   // Reduce animation complexity on mobile
   const animationConfig = isMobile
