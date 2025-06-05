@@ -1,10 +1,10 @@
 import { PostHogProvider } from "@/components/PostHogProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import type { Metadata } from "next";
-import { Space_Grotesk } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const inter = Space_Grotesk({ subsets: ["latin"], weight: ["500", "600", "700"] });
+const inter = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["500", "600", "700"] });
 
 export const metadata: Metadata = {
   title: "Ahmed Tahir Shekhani - Full Stack Developer",

@@ -51,17 +51,18 @@ export default function HeroSection() {
 
         {/* Typewriter Role Component */}
         <TypewriterRole />
-
-        {/* Tagline */}
-        <motion.p
-          className="text-lg md:text-xl text-gray-600 dark:text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed"
+        <motion.div
+          className="flex justify-center mb-10"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 0.6 }}
         >
-          Crafting exceptional digital experiences with clean code and
-          thoughtful design
-        </motion.p>
+          <img
+            src="ahmed_pic.png"
+            alt="Professional Image"
+            className="w-40 h-40 md:w-48 md:h-48 rounded-full object-cover border-4 border-gray-300 dark:border-gray-700"
+          />
+        </motion.div>
 
         {/* Social Links - keeping exactly the same */}
         <motion.div
@@ -110,7 +111,7 @@ export default function HeroSection() {
                   <Icon icon={link.icon} width={18} height={18} />
                 ) : link.logo ? (
                   <img
-                    src={"logos/"+link.logo}
+                    src={"logos/" + link.logo}
                     alt={link.label}
                     width={18}
                     height={18}
