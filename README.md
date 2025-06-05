@@ -255,7 +255,7 @@ Contributions, issues, and feature requests are welcome! Feel free to check the 
 **Ahmed Tahir Shekhani**
 
 - Portfolio: [https://ahmedtahir.me](https://ahmedtahir.me)
-- GitHub: [@lightify97](https://github.com/ahmedtahirshekhani)
+- GitHub: [@ahmedtahirshekhani](https://github.com/ahmedtahirshekhani)
 - LinkedIn: [LinkedIn](https://www.linkedin.com/in/ahmedtahirshekhani)
 - Email: ahmedtahir.developer@gmail.com
 
