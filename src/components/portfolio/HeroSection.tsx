@@ -2,6 +2,7 @@
 
 import { Icon } from "@iconify/react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import TypewriterRole from "./TypewriterRole";
 
@@ -57,9 +58,11 @@ export default function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 0.6 }}
         >
-          <img
-            src="ahmed_pic.png"
+          <Image
+            src="/ahmed_pic.png"
             alt="Professional Image"
+            width={192}
+            height={192}
             className="w-40 h-40 md:w-48 md:h-48 rounded-full object-cover border-4 border-gray-300 dark:border-gray-700"
           />
         </motion.div>
@@ -110,8 +113,8 @@ export default function HeroSection() {
                 {link.icon ? (
                   <Icon icon={link.icon} width={18} height={18} />
                 ) : link.logo ? (
-                  <img
-                    src={"logos/" + link.logo}
+                  <Image
+                    src={`/logos/${link.logo}`}
                     alt={link.label}
                     width={18}
                     height={18}
@@ -123,7 +126,7 @@ export default function HeroSection() {
           ))}
         </motion.div>
 
-        {/* Status */}
+        {/* Status
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -140,10 +143,10 @@ export default function HeroSection() {
               Available for projects
             </span>
           </Link>
-        </motion.div>
+        </motion.div> */}
       </motion.section>
 
-      {/* Scroll for more indicator */}
+      {/* Scroll for more indicator
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -181,7 +184,7 @@ export default function HeroSection() {
             />
           </motion.div>
         </motion.button>
-      </motion.div>
+      </motion.div> */}
     </div>
   );
 }

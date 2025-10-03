@@ -2,9 +2,28 @@
 
 import { Icon } from "@iconify/react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import SectionHeader from "./SectionHeader";
 
 const experience = [
+  {
+    role: "Software Engineer Working Student",
+    company: "Procter & Gamble (P&G)",
+    period: "July 2025 — Present",
+    type: "Part-time",
+    companyIcon: "simple-icons:proctergamble",
+    companyLogo:"pg_logo",
+    companyColor: "from-blue-600 to-blue-700",
+    description: "Developing LLM-powered solutions and maintaining production systems for manufacturing operations. Building end-to-end features with GitHub Actions integration and improving UI components for root cause analysis portals.",
+    achievements: [
+      "Developed end-to-end LLM-powered Release Notes feature with GitHub Actions workflow integration",
+      "Automatically translated technical releases into operator-friendly communications for production environments",
+      "Redesigned and fixed UI components for root cause analysis portal, improving manufacturing operators' efficiency",
+      "Maintained and updated technical documentation for development processes and deployment procedures"
+    ],
+    technologies: ["Next.js", "Python", "Cosmos DB", "Microsoft Azure", "GitHub Actions", "LLM", "React", "TypeScript"]
+  },
+  
   {
     role: "Software Engineer (AI/ML)",
     company: "Careem (Uber Inc.)",
@@ -160,9 +179,11 @@ export default function ExperienceSection() {
                     whileHover={{ scale: 1.1, rotate: 5 }}
                     className={`w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 rounded-2xl md:rounded-3xl bg-gradient-to-br flex items-center justify-center shadow-xl md:shadow-2xl mb-3 md:mb-4 relative overflow-hidden group-hover:shadow-2xl md:group-hover:shadow-3xl transition-all duration-500`}
                   >
-                    <img
-                      src={`logos/${exp.companyLogo}.png`}  // Update with the correct path to the logo images
+                    <Image
+                      src={`/logos/${exp.companyLogo}.png`}
                       alt={`${exp.company} logo`}
+                      width={40}
+                      height={40}
                       className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full object-contain relative z-10"
                     />
                     {/* Animated background gradient */}

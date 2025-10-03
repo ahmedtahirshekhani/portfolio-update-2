@@ -189,9 +189,9 @@ export default function CertificationsSection() {
                   >
                     <div className="flex items-center justify-end mr-4 gap-1">
                       {cert.platformLogo ? (
-                        <img
-                          src={"logos/" + cert.platformLogo}
-                          alt={cert.platform} // Add a descriptive alt text
+                        <Image
+                          src={`/logos/${cert.platformLogo}`}
+                          alt={cert.platform}
                           width={cert.platformIconSize}
                           height={cert.platformIconSize}
                         />

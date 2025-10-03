@@ -123,10 +123,12 @@ export default function OverviewSection() {
                {/* Expanded About Content */}
                 <div className="space-y-3 md:space-y-4 border-t border-gray-200/50 dark:border-gray-700/50 pt-4 md:pt-6">
                   <p className="text-sm md:text-base text-gray-700 dark:text-gray-300 leading-relaxed">
-                    I&apos;m a full-stack developer with a knack for turning coffee into code—and sometimes turning bugs into features (accidentally, of course!). I specialize in building scalable web and mobile apps using React, Next.js, TypeScript, and the magical art of cloud engineering. My superpower? Making complex problems disappear into sleek, AI-powered solutions that users actually love. 
+                    I enjoy building apps with <strong>React</strong> and <strong>Next.js</strong>, especially when I can add some <strong>AI magic</strong> to make them smarter. 
+                    There&apos;s something satisfying about turning a messy problem into clean, working code.
                   </p>
                   <p className="text-sm md:text-base text-gray-700 dark:text-gray-300 leading-relaxed">
-                    Outside of work, I&apos;m either deep into the latest AI craze, contributing to open-source projects, or mentoring the next wave of developers who will eventually tell their friends, &quot;I once got advice from a guy who built this.&quot; I&apos;m a firm believer in lifelong learning—because who wants to stop when the world of tech is evolving faster than my coffee consumption rate?
+                    Outside work, you&apos;ll find me trying out the latest <strong>AI tools</strong>, contributing to <strong>open-source</strong>, 
+                    or chatting with other devs about cool projects we&apos;re working on.
                   </p>
                 </div>
 
@@ -309,80 +311,94 @@ export default function OverviewSection() {
           </motion.div>
         </div>
        {/* Professional Roles Grid */}
-<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mt-10">
-  {/* Professional Role 1 */}
+       {/* Professional Roles Grid - Four Cards in Single Row */}
+<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mt-10">
+  {/* P&G - Current Position */}
   <motion.div
     variants={itemVariants}
-    whileHover={{ scale: 1.02, y: -5 }}
-    className="p-4 md:p-6 rounded-xl md:rounded-2xl bg-gradient-to-br from-blue-50/80 to-blue-100/50 dark:from-blue-950/30 dark:to-blue-900/20 backdrop-blur-sm border border-blue-200/50 dark:border-blue-800/30 shadow-xl flex flex-col"
+    whileHover={{ scale: 1.02, y: -3 }}
+    className="p-3 md:p-4 rounded-xl bg-gradient-to-br from-blue-50/80 to-blue-100/50 dark:from-blue-950/30 dark:to-blue-900/20 backdrop-blur-sm border border-blue-200/50 dark:border-blue-800/30 shadow-lg flex flex-col"
   >
-    <div className="flex items-start gap-3 md:gap-4 mb-3 md:mb-4">
-      <div className="p-2 md:p-3 bg-blue-500 rounded-lg md:rounded-xl shadow-lg">
-        <Icon icon="solar:code-bold" className="text-white w-5 md:w-6 h-5 md:h-6" width={24} height={24} />
+    <div className="flex items-center gap-2 mb-2">
+      <div className="p-1.5 bg-blue-600 rounded-lg shadow-md">
+        <Icon icon="solar:programming-bold" className="text-white w-4 h-4" />
       </div>
-      <div>
-        <h4 className="font-bold text-gray-900 dark:text-white text-base md:text-lg">Software Engineer (AI/ML)</h4>
-        <p className="text-blue-600 dark:text-blue-400 font-medium text-sm md:text-base">Careem (Uber Inc.)</p>
-        <p className="text-xs md:text-sm text-gray-600 dark:text-gray-400 mt-1">May 2023 — Apr 2025</p>
+      <div className="min-w-0 flex-1">
+        <h4 className="font-bold text-gray-900 dark:text-white text-sm leading-tight">Software Engineer</h4>
+        <p className="text-blue-600 dark:text-blue-400 font-medium text-xs">Procter & Gamble</p>
       </div>
     </div>
-    <p className="text-gray-700 dark:text-gray-300 text-xs md:text-sm leading-relaxed mb-2 md:mb-3 flex-1">
-      Designing and deploying Python-based microservices, integrating OpenAI, LangChain, and AI-driven tools to build scalable solutions. Implementing predictive models, optimizing data pipelines, and driving dynamic pricing solutions.
+    <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">2025 — Present</p>
+    <p className="text-gray-700 dark:text-gray-300 text-xs leading-relaxed mb-2 flex-1">
+      LLM-powered solutions, GitHub Actions, UI for manufacturing operations.
     </p>
-    <div className="flex items-center gap-2 text-xs md:text-sm mt-auto">
-      <Icon icon="solar:star-bold" className="text-yellow-500 w-3 md:w-4 h-3 md:h-4" width={16} height={16} />
-      <span className="font-semibold text-green-600 dark:text-green-400">AI/ML, Software Design, MLOps</span>
-    </div>
+    <div className="text-xs font-medium text-green-600 dark:text-green-400">Azure • Next.js • AI</div>
   </motion.div>
 
-  {/* Professional Role 2 */}
+  {/* Careem - Previous AI/ML Role */}
   <motion.div
     variants={itemVariants}
-    whileHover={{ scale: 1.02, y: -5 }}
-    className="p-4 md:p-6 rounded-xl md:rounded-2xl bg-gradient-to-br from-green-50/80 to-green-100/50 dark:from-green-950/30 dark:to-green-900/20 backdrop-blur-sm border border-green-200/50 dark:border-green-800/30 shadow-xl flex flex-col"
+    whileHover={{ scale: 1.02, y: -3 }}
+    className="p-3 md:p-4 rounded-xl bg-gradient-to-br from-green-50/80 to-green-100/50 dark:from-green-950/30 dark:to-green-900/20 backdrop-blur-sm border border-green-200/50 dark:border-green-800/30 shadow-lg flex flex-col"
   >
-    <div className="flex items-start gap-3 md:gap-4 mb-3 md:mb-4">
-      <div className="p-2 md:p-3 bg-green-500 rounded-lg md:rounded-xl shadow-lg">
-        <Icon icon="solar:hospital-bold" className="text-white w-5 md:w-6 h-5 md:h-6" width={24} height={24} />
+    <div className="flex items-center gap-2 mb-2">
+      <div className="p-1.5 bg-green-500 rounded-lg shadow-md">
+        <Icon icon="solar:code-bold" className="text-white w-4 h-4" />
       </div>
-      <div>
-        <h4 className="font-bold text-gray-900 dark:text-white text-base md:text-lg">Software Engineer</h4>
-        <p className="text-green-600 dark:text-green-400 font-medium text-sm md:text-base">Al-Nafi - E-Learning Platform</p>
-        <p className="text-xs md:text-sm text-gray-600 dark:text-gray-400 mt-1">Sept 2022 — Apr 2023</p>
+      <div className="min-w-0 flex-1">
+        <h4 className="font-bold text-gray-900 dark:text-white text-sm leading-tight">AI/ML Engineer</h4>
+        <p className="text-green-600 dark:text-green-400 font-medium text-xs">Careem (Uber)</p>
       </div>
     </div>
-    <p className="text-gray-700 dark:text-gray-300 text-xs md:text-sm leading-relaxed mb-2 md:mb-3 flex-1">
-      Led development of scalable e-learning solutions using AWS, building decentralized applications, and improving platform performance. Spearheaded the deployment of scalable Learning Management Systems (LMS) and content management systems (CMS) for enhanced user experience.
+    <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">2023 — 2025</p>
+    <p className="text-gray-700 dark:text-gray-300 text-xs leading-relaxed mb-2 flex-1">
+      Python microservices, OpenAI, LangChain integration, predictive models.
     </p>
-    <div className="flex items-center gap-2 text-xs md:text-sm mt-auto">
-      <Icon icon="solar:shield-check-bold" className="text-blue-500 w-3 md:w-4 h-3 md:h-4" width={16} height={16} />
-      <span className="font-semibold text-blue-600 dark:text-blue-400">E-Learning Systems Expert</span>
-    </div>
+    <div className="text-xs font-medium text-green-600 dark:text-green-400">AI/ML • Python • AWS</div>
   </motion.div>
 
-  {/* Professional Role 3 */}
+  {/* Al-Nafi - E-Learning */}
   <motion.div
     variants={itemVariants}
-    whileHover={{ scale: 1.02, y: -5 }}
-    className="p-4 md:p-6 rounded-xl md:rounded-2xl bg-gradient-to-br from-purple-50/80 to-pink-50/50 dark:from-purple-950/30 dark:to-pink-950/20 backdrop-blur-sm border border-purple-200/50 dark:border-purple-800/30 shadow-xl flex flex-col"
+    whileHover={{ scale: 1.02, y: -3 }}
+    className="p-3 md:p-4 rounded-xl bg-gradient-to-br from-purple-50/80 to-purple-100/50 dark:from-purple-950/30 dark:to-purple-900/20 backdrop-blur-sm border border-purple-200/50 dark:border-purple-800/30 shadow-lg flex flex-col"
   >
-    <div className="flex items-start gap-3 md:gap-4 mb-3 md:mb-4">
-      <div className="p-2 md:p-3 bg-purple-500 rounded-lg md:rounded-xl shadow-lg">
-        <Icon icon="solar:code-square-bold" className="text-white w-5 md:w-6 h-5 md:h-6" width={24} height={24} />
+    <div className="flex items-center gap-2 mb-2">
+      <div className="p-1.5 bg-purple-500 rounded-lg shadow-md">
+        <Icon icon="solar:hospital-bold" className="text-white w-4 h-4" />
       </div>
-      <div>
-        <h4 className="font-bold text-gray-900 dark:text-white text-base md:text-lg">Software Engineer Intern</h4>
-        <p className="text-purple-600 dark:text-purple-400 font-medium text-sm md:text-base">10Pearls</p>
-        <p className="text-xs md:text-sm text-gray-600 dark:text-gray-400 mt-1">Jun 2022 — Aug 2022</p>
+      <div className="min-w-0 flex-1">
+        <h4 className="font-bold text-gray-900 dark:text-white text-sm leading-tight">Software Engineer</h4>
+        <p className="text-purple-600 dark:text-purple-400 font-medium text-xs">Al-Nafi</p>
       </div>
     </div>
-    <p className="text-gray-700 dark:text-gray-300 text-xs md:text-sm leading-relaxed mb-2 md:mb-3 flex-1">
-      Built responsive web apps with Angular, Express.js, and MongoDB. Contributed to code reviews and optimized CI/CD pipelines, improving deployment speed and stability.
+    <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">2022 — 2023</p>
+    <p className="text-gray-700 dark:text-gray-300 text-xs leading-relaxed mb-2 flex-1">
+      E-learning platforms, LMS/CMS systems, blockchain solutions.
     </p>
-    <div className="flex items-center gap-2 text-xs md:text-sm mt-auto">
-      <Icon icon="solar:star-bold" className="text-yellow-500 w-3 md:w-4 h-3 md:h-4" width={16} height={16} />
-      <span className="font-semibold text-green-600 dark:text-green-400">Full Stack Developer Intern</span>
+    <div className="text-xs font-medium text-purple-600 dark:text-purple-400">React • AWS • Blockchain</div>
+  </motion.div>
+
+  {/* 10Pearls - Internship */}
+  <motion.div
+    variants={itemVariants}
+    whileHover={{ scale: 1.02, y: -3 }}
+    className="p-3 md:p-4 rounded-xl bg-gradient-to-br from-orange-50/80 to-orange-100/50 dark:from-orange-950/30 dark:to-orange-900/20 backdrop-blur-sm border border-orange-200/50 dark:border-orange-800/30 shadow-lg flex flex-col"
+  >
+    <div className="flex items-center gap-2 mb-2">
+      <div className="p-1.5 bg-orange-500 rounded-lg shadow-md">
+        <Icon icon="solar:code-square-bold" className="text-white w-4 h-4" />
+      </div>
+      <div className="min-w-0 flex-1">
+        <h4 className="font-bold text-gray-900 dark:text-white text-sm leading-tight">Software Intern</h4>
+        <p className="text-orange-600 dark:text-orange-400 font-medium text-xs">10Pearls</p>
+      </div>
     </div>
+    <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">2022 (Summer)</p>
+    <p className="text-gray-700 dark:text-gray-300 text-xs leading-relaxed mb-2 flex-1">
+      Travel web app, Angular development, CI/CD optimization.
+    </p>
+    <div className="text-xs font-medium text-orange-600 dark:text-orange-400">Angular • MongoDB • Jest</div>
   </motion.div>
 </div>
       </motion.div>

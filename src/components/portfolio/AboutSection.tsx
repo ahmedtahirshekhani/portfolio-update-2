@@ -15,18 +15,16 @@ export default function AboutSection() {
       <h2 className="text-2xl font-bold mb-6">About</h2>
       <div className="max-w-none">
         <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-          Hello, World! I am Ahmed Tahir Shekhani — a passionate Full Stack Developer & UI/UX enthusiast
-          dedicated to creating high-performance, user-centric software solutions with intuitive and engaging designs.
+          Hi! I&apos;m <strong>Ahmed Tahir Shekhani</strong> — a passionate <strong>Full Stack Developer</strong> who loves building 
+          <strong> high-performance</strong> web applications with great user experiences.
         </p>
         <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-          With 5+ years of experience, I specialize in building scalable web and mobile applications using
-          React, Next.js, TypeScript, and modern development technologies. I thrive on turning complex problems
-          into elegant solutions that users love.
+          With <strong>5+ years</strong> of experience, I work with <strong>React</strong>, <strong>Next.js</strong>, 
+          <strong> Python</strong>, and <strong>AI/ML</strong> technologies to solve complex problems and create solutions that users love.
         </p>
         <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-          Beyond work, I love exploring emerging technologies, contributing to open-source projects, and
-          mentoring aspiring developers. I believe in continuous learning and staying at the forefront of
-          technological innovation.
+          I&apos;m always learning <strong>new technologies</strong>, contributing to <strong>open-source</strong> projects, 
+          and helping other developers grow their skills.
         </p>
       </div>
     </motion.section>
