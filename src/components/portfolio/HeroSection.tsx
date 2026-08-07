@@ -82,7 +82,7 @@ export default function HeroSection() {
               color: "hover:text-gray-900 dark:hover:text-white",
             },
             {
-              href: "https://www.linkedin.com/in/ahmedtahirshekhani",
+              href: "https://www.linkedin.com/in/ahmedtahirshekhani2",
               icon: "skill-icons:linkedin",
               label: "LinkedIn",
               color: "hover:text-blue-600",
