@@ -59,3 +59,5 @@ Replace `public/CV.pdf` to update the downloadable resume.
 - GitHub: [@ahmedtahirshekhani](https://github.com/ahmedtahirshekhani)
 - LinkedIn: [ahmedtahirshekhani2](https://www.linkedin.com/in/ahmedtahirshekhani2)
 - Email: ahmedtahir.developer@gmail.com
+
+  
