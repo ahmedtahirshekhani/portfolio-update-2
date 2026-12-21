@@ -1,57 +1,112 @@
 "use client";
 
-import { useTheme } from "@/components/ThemeProvider";
+import { navItems, profile } from "@/data/portfolio";
 import { Icon } from "@iconify/react";
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { useTheme } from "@/components/ThemeProvider";
 
 export default function Navigation() {
   const { theme, toggleTheme } = useTheme();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   return (
-    <nav className="fixed top-0 md:top-4 w-full z-50 ">
-      <div className="md:max-w-fit md:border-2 md:rounded-full mx-auto px-7 py-2 bg-zinc-200/50 dark:bg-slate-900/50 backdrop-blur-3xl">
-        <div className="flex justify-between items-center gap-10">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="text-xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600 dark:from-indigo-400 dark:via-purple-400 dark:to-violet-400 bg-clip-text text-transparent"
-          >
-            AHMED SHEKHANI
-          </motion.div>
-          <div className="flex items-center space-x-8">
-            <div className="hidden md:flex items-center space-x-8">
-              {["Overview", "Stack", "Experience", "Projects", "Testimonials", "Certifications", "Contact"].map((item, index) => (
-                <motion.a
-                  key={item}
-                  href={`#${item.toLowerCase()}`}
-                  initial={{ opacity: 0, y: -20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1 }}
-                  className="text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white transition-colors duration-300 text-sm font-medium"
-                >
-                  {item}
-                </motion.a>
-              ))}
-            </div>
-            {/* Theme Toggle */}
-            <motion.button
-              initial={{ opacity: 0, scale: 0.5 }}
-              animate={{ opacity: 1, scale: 1 }}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-              onClick={toggleTheme}
-              className="p-2 rounded-full bg-gray-200 hover:bg-gray-300 dark:bg-gray-800 dark:hover:bg-gray-700 border border-gray-300 dark:border-gray-600 transition-all duration-300"
-              aria-label="Toggle theme"
+    <header
+      className={`sticky top-0 z-50 border-b transition ${
+        scrolled
+          ? "border-[hsl(var(--border))] bg-[hsl(var(--background)/0.92)] backdrop-blur-md"
+          : "border-transparent bg-[hsl(var(--background)/0.8)] backdrop-blur-sm"
+      }`}
+    >
+      <div className="container-page flex h-16 items-center justify-between gap-4">
+        <a
+          href="#top"
+          className="text-sm font-semibold tracking-tight text-[hsl(var(--foreground))]"
+        >
+          {profile.shortName}
+        </a>
+
+        <nav className="hidden items-center gap-5 xl:flex" aria-label="Primary">
+          {navItems.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className="text-sm font-medium text-[hsl(var(--muted-foreground))] transition hover:text-[hsl(var(--foreground))]"
             >
-              {theme === "dark" ? (
-                <Icon icon="solar:sun-bold" className="text-yellow-500" width={20} height={20} />
-              ) : (
-                <Icon icon="solar:moon-bold" className="text-blue-500" width={20} height={20} />
-              )}
-            </motion.button>
-          </div>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <a href={profile.cvPath} className="btn-secondary hidden sm:inline-flex">
+            Download CV
+          </a>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--foreground))]"
+            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+          >
+            <Icon
+              icon={theme === "dark" ? "solar:sun-linear" : "solar:moon-linear"}
+              width={18}
+              height={18}
+            />
+          </button>
+          <button
+            type="button"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[hsl(var(--border))] bg-[hsl(var(--card))] xl:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((value) => !value)}
+          >
+            <Icon icon={open ? "solar:close-linear" : "solar:hamburger-menu-linear"} width={20} height={20} />
+          </button>
         </div>
       </div>
-    </nav>
+
+      {open ? (
+        <div
+          id="mobile-nav"
+          className="border-t border-[hsl(var(--border))] bg-[hsl(var(--background))] xl:hidden"
+        >
+          <nav className="container-page flex flex-col gap-1 py-4" aria-label="Mobile">
+            {navItems.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className="rounded-xl px-3 py-3 text-base font-medium text-[hsl(var(--foreground))] hover:bg-[hsl(var(--muted))]"
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </a>
+            ))}
+            <a
+              href={profile.cvPath}
+              className="btn-primary mt-2"
+              onClick={() => setOpen(false)}
+            >
+              Download CV
+            </a>
+          </nav>
+        </div>
+      ) : null}
+    </header>
   );
-} 
+}

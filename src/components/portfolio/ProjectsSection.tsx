@@ -1,433 +1,98 @@
 "use client";
 
+import { projects } from "@/data/portfolio";
 import { Icon } from "@iconify/react";
-import { motion } from "framer-motion";
 import Link from "next/link";
+import { useState } from "react";
 import SectionHeader from "./SectionHeader";
 
-const projects = [
-  {
-    title: "AKCRU - Multifarious Streaming Platform",
-    subtitle: "Real-Time Video Streaming and Networking Platform",
-    description: "A scalable real-time video streaming platform for meetings, messaging, and community interactions. Integrated meeting and community features with customizable video APIs for low-latency performance and real-time communication.",
-    features: [
-      "Real-time video streaming with low-latency performance",
-      "Customizable user roles and session management",
-      "Group video calls and individual streaming",
-      "Chat and messaging features integrated",
-      "Enhanced security with Castle.io and 2FA/OTP authentication",
-      "Dynamic session management for different use cases",
-      "Comprehensive user feedback and review system",
-      "Scalable backend using Supabase and Firebase"
-    ],
-    deliverables: [
-      "Fully functional real-time video streaming platform",
-      "Customizable video APIs with 100ms latency",
-      "User management system with dynamic roles",
-      "Security enhancements including 2FA",
-      "Mobile-responsive web interface for cross-device usage",
-      "Advanced chat and messaging integration",
-      "Scalable backend architecture using Firebase and Supabase",
-      "Detailed analytics and performance tracking dashboards"
-    ],
-    tech: ["React Native", "Node.js", "Express.js", "Supabase", "Firebase", "100ms Video API", "Castle.io", "Tailwind CSS", "WebRTC", "JWT Authentication"],
-    live: "https://akcru.com",
-    gradient: "from-blue-500 to-cyan-500",
-    status: "Live",
-    category: "Web Application",
-    highlight: "Featured",
-    timeline: "12 months",
-    clientType: "Streaming & Video Industry"
-  },
-  {
-    title: "Autonomous Trading Bot",
-    subtitle: "AI-Powered Stock Trading Bot",
-    description: "An intelligent stock trading bot designed to automatically analyze market trends and make trades using machine learning algorithms. Integrated with real-time stock data and built for continuous learning to improve predictions over time.",
-    features: [
-      "Uses machine learning algorithms to analyze stock market trends",
-      "Predicts stock price movements based on historical data",
-      "Automatically executes trades based on market conditions",
-      "Real-time stock data integration and analysis",
-      "Dynamic risk management and portfolio optimization",
-      "Modular architecture for future feature extensions",
-      "Optimized performance for high-frequency trading scenarios"
-    ],
-    deliverables: [
-      "AI-powered trading bot with real-time stock analysis",
-      "Machine learning model for predicting stock price trends",
-      "Modular trading system for automatic execution of trades",
-      "Integrated with real-time market data for accuracy",
-      "Performance-optimized for high-frequency trading scenarios",
-      "Extensive backtesting system for trade strategy evaluation"
-    ],
-    tech: ["Python", "Flask", "Next.js", "TensorFlow", "Keras", "Scikit-learn", "MongoDB", "AWS Lambda", "Redis", "PostgreSQL"],
-    github: "https://github.com/ahmedtahirshekhani/P03-AutonomousTradingBot",
-    gradient: "from-green-500 to-teal-500",
-    status: "Live",
-    category: "AI Platform",
-    highlight: "Featured",
-    timeline: "9 months",
-    clientType: "FinTech"
-  },
-  {
-    title: "Shopify OneTag: AI-Powered Sales",
-    subtitle: "AI Plugin for Shopify Stores",
-    description: "A powerful AI plugin built for Shopify that automates the creation of product descriptions and optimizes them for SEO. Leveraging LLMs, the tool generates human-like text that improves product visibility and customer engagement.",
-    features: [
-      "Generates SEO-optimized product descriptions using LLMs",
-      "Increases store visibility and engagement with automated content",
-      "Seamless integration with Shopify for easy deployment",
-      "Customizable content templates for different product categories",
-      "Real-time product description generation based on input",
-      "Analytics dashboard for performance tracking and content optimization"
-    ],
-    deliverables: [
-      "AI-powered product description generator plugin for Shopify",
-      "Integration with Shopify stores for automated deployment",
-      "SEO-optimized content generation with LLMs",
-      "Customizable templates for generating product descriptions",
-      "Analytics dashboard for tracking SEO performance and improvements"
-    ],
-    tech: ["React", "Node.js", "OpenAI GPT", "Stripe","AWS", "Tailwind CSS"],
-    live: "https://apps.shopify.com/onetag-ai?locale=cs",
-    gradient: "from-orange-500 to-red-500",
-    status: "Live",
-    category: "AI Plugin",
-    highlight: "Featured",
-    timeline: "7 months",
-    clientType: "E-Commerce & Retail"
-  }
-];
-
 export default function ProjectsSection() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.3,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 60, scale: 0.95 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: {
-        duration: 0.8,
-        ease: [0.25, 0.46, 0.45, 0.94],
-      },
-    },
-  };
-
-  const floatVariants = {
-    animate: {
-      y: [-10, 10, -10],
-      x: [-5, 5, -5],
-      transition: {
-        duration: 6,
-        repeat: Infinity,
-        ease: "easeInOut",
-      },
-    },
-  };
+  const [openTitle, setOpenTitle] = useState<string | null>(projects[0]?.title ?? null);
 
   return (
-    <motion.section
-      id="projects"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      transition={{ duration: 1.2 }}
-      viewport={{ once: true }}
-      className="mb-16 md:mb-24 lg:mb-32 relative overflow-hidden"
-    >
-      {/* Enhanced Background Elements */}
-      <div className="absolute inset-0 pointer-events-none">
-        <motion.div
-          variants={floatVariants}
-          animate="animate"
-          className="absolute top-5 md:top-20 right-2 md:right-16 w-12 sm:w-16 md:w-32 h-12 sm:h-16 md:h-32 bg-gradient-to-br from-purple-400/15 md:from-purple-400/20 to-pink-400/15 md:to-pink-400/20 rounded-full blur-xl md:blur-4xl"
-        />
-        <motion.div
-          variants={floatVariants}
-          animate="animate"
-          style={{ animationDelay: "2s" }}
-          className="absolute bottom-5 md:bottom-20 left-2 md:left-16 w-16 sm:w-20 md:w-40 h-16 sm:h-20 md:h-40 bg-gradient-to-br from-blue-400/10 md:from-blue-400/15 to-cyan-400/10 md:to-cyan-400/15 rounded-full blur-xl md:blur-2xl"
-        />
-        <motion.div
-          variants={floatVariants}
-          animate="animate"
-          style={{ animationDelay: "4s" }}
-          className="hidden lg:block absolute top-1/3 right-1/3 w-20 h-20 bg-gradient-to-br from-green-400/20 to-emerald-400/20 rounded-full blur-xl"
-        />
-      </div>
+    <section id="projects">
+      <SectionHeader
+        eyebrow="Projects"
+        heading="Selected engineering work"
+        description="Product, research, distributed systems, backend, mobile, and embedded projects drawn from recent work and study."
+      />
 
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        className="relative z-10"
-      >
-        {/* Section Header */}
-        <SectionHeader
-          tagText="Portfolio Showcase"
-          tagIcon="solar:code-square-bold"
-          heading="Featured Projects"
-          description="Discover my latest work in web development, AI integration, and digital innovation"
-          showUnderline={true}
-          centered={true}
-        />
-
-        {/* Full-Width Stacked Projects */}
-        <div className="max-w-7xl mx-auto px-3 md:px-4 space-y-8 md:space-y-12 lg:space-y-16">
-          {projects.map((project, index) => (
-            <motion.div
-              key={index}
-              variants={itemVariants}
-              whileHover={{ y: -2 }}
-              transition={{ type: "spring", stiffness: 300 }}
-              className="group"
+      <div className="grid gap-5 lg:grid-cols-2">
+        {projects.map((project) => {
+          const open = openTitle === project.title;
+          return (
+            <article
+              key={project.title}
+              className={`surface-card flex flex-col p-6 ${project.featured ? "lg:col-span-1" : ""}`}
             >
-              <div className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl rounded-2xl md:rounded-3xl border border-white/30 dark:border-gray-700/40 hover:border-gray-300 dark:hover:border-gray-600 transition-all duration-500 overflow-hidden shadow-lg md:shadow-xl hover:shadow-xl md:hover:shadow-2xl">
-
-                {/* Project Header with Gradient */}
-                <div className={`relative bg-gradient-to-br ${project.gradient} p-4 sm:p-6 md:p-8 lg:p-10`}>
-                  {/* Animated background pattern */}
-                  <div className="absolute inset-0 opacity-10">
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.3)_1px,transparent_1px)] bg-[length:20px_20px] md:bg-[length:30px_30px]" />
-                  </div>
-
-                  {/* Floating tech icons - hidden on mobile */}
-                  <div className="hidden md:block absolute inset-0 opacity-20 group-hover:opacity-30 transition-opacity duration-500">
-                    {[
-                      { icon: "logos:react", pos: { top: "15%", left: "80%" } },
-                      { icon: "logos:nextjs-icon", pos: { top: "60%", right: "4%" } },
-                      { icon: "logos:typescript-icon", pos: { bottom: "20%", left: "75%" } },
-                      { icon: "logos:nodejs-icon", pos: { top: "25%", right: "15%" } },
-                      { icon: "logos:tailwindcss-icon", pos: { bottom: "30%", left: "85%" } },
-                      { icon: "logos:postgresql", pos: { top: "40%", right: "20%" } },
-                      { icon: "simple-icons:langchain", pos: { bottom: "10%", left: "70%" } },
-                      { icon: "logos:redis", pos: { top: "20%", right: "25%" } },
-                      { icon: "logos:socket-io", pos: { bottom: "25%", left: "90%" } },
-                      { icon: "logos:stripe", pos: { top: "30%", right: "30%" } },
-                      { icon: "logos:vercel-icon", pos: { bottom: "15%", left: "65%" } },
-                    ].map((item, i) => (
-                      <motion.div
-                        key={i}
-                        className="absolute text-white text-2xl md:text-3xl"
-                        style={item.pos}
-                        animate={{
-                          y: [0, -8, 0],
-                          rotate: [0, 5, 0],
-                        }}
-                        transition={{
-                          duration: 4 + i * 0.5,
-                          repeat: Infinity,
-                          ease: "easeInOut",
-                        }}
-                      >
-                        <Icon icon={item.icon} width={24} height={24} className="md:w-8 md:h-8" />
-                      </motion.div>
-                    ))}
-                  </div>
-
-                  <div className="relative z-10">
-                    {/* Project Meta Info */}
-                    <div className="flex flex-wrap items-center gap-2 md:gap-3 mb-4 md:mb-6">
-                      <motion.span
-                        className="px-2.5 py-1.5 md:px-4 md:py-2 bg-white/20 backdrop-blur-sm border border-white/30 rounded-full text-white text-xs md:text-sm font-semibold"
-                        whileHover={{ scale: 1.05 }}
-                      >
-                        {project.category}
-                      </motion.span>
-
-                      {project.highlight && (
-                        <motion.span
-                          className="px-2.5 py-1.5 md:px-4 md:py-2 bg-yellow-500/20 backdrop-blur-sm border border-yellow-400/30 text-yellow-200 rounded-full text-xs md:text-sm font-semibold flex items-center gap-1 md:gap-2"
-                          whileHover={{ scale: 1.05 }}
-                        >
-                          <Icon icon="solar:star-bold" width={12} height={12} className="md:w-4 md:h-4" />
-                          <span className="hidden sm:inline">{project.highlight}</span>
-                        </motion.span>
-                      )}
-
-                      <motion.span
-                        className={`px-2.5 py-1.5 md:px-4 md:py-2 backdrop-blur-sm rounded-full text-xs md:text-sm font-semibold flex items-center gap-1 md:gap-2 ${project.status === 'Live'
-                          ? 'bg-green-500/20 text-green-200 border border-green-400/30'
-                          : 'bg-orange-500/20 text-orange-200 border border-orange-400/30'
-                          }`}
-                        whileHover={{ scale: 1.05 }}
-                      >
-                        <div className={`w-1.5 h-1.5 md:w-2 md:h-2 rounded-full ${project.status === 'Live' ? 'bg-green-400' : 'bg-orange-400'
-                          } animate-pulse`} />
-                        {project.status}
-                      </motion.span>
-
-                      <span className="px-2.5 py-1.5 md:px-4 md:py-2 bg-black/20 backdrop-blur-sm border border-white/20 rounded-full text-white text-xs md:text-sm font-medium">
-                        {project.timeline}
-                      </span>
-
-                      <span className="hidden sm:inline-block px-2.5 py-1.5 md:px-4 md:py-2 bg-black/20 backdrop-blur-sm border border-white/20 rounded-full text-white text-xs md:text-sm font-medium">
-                        {project.clientType}
-                      </span>
-                    </div>
-
-                    {/* Project Title & Description */}
-                    <div className="mb-6 md:mb-8">
-                      <h3 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-2 leading-tight">
-                        {project.title}
-                      </h3>
-                      <p className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl text-white/90 font-medium mb-3 md:mb-4">
-                        {project.subtitle}
-                      </p>
-                      <p className="text-white/80 text-sm sm:text-base md:text-lg leading-relaxed max-w-4xl">
-                        {project.description}
-                      </p>
-                    </div>
-
-                    {/* Action Buttons */}
-                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
-                    {project.github && (
-                          <Link
-                            target="_blank"
-                            href={project.github}
-                            className="flex items-center justify-center gap-2 md:gap-3 px-4 py-2.5 md:px-6 md:py-3 bg-white/20 backdrop-blur-sm border border-white/30 text-white rounded-lg md:rounded-xl hover:bg-white/30 transition-all duration-300 text-sm font-medium shadow-lg hover:shadow-xl active:scale-95"
-                          >
-                            <Icon icon="solar:code-bold" width={18} height={18} className="md:w-5 md:h-5" />
-                            <span>View Repository</span>
-                          </Link>
-                     )}
-                       
-                    {project.live && (
-                      <Link
-                      target="_blank"
-                        href={project.live}
-                        className="flex items-center justify-center gap-2 md:gap-3 px-4 py-2.5 md:px-6 md:py-3 bg-white text-gray-900 rounded-lg md:rounded-xl hover:bg-gray-100 transition-all duration-300 text-sm font-medium shadow-lg hover:shadow-xl active:scale-95"
-                      >
-                        <Icon icon="solar:arrow-up-outline" width={18} height={18} className="md:w-5 md:h-5" />
-                        <span>Live Demo</span>
-                      </Link>
-                    
-                    )}
-                    </div>
-                  </div>
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[hsl(var(--accent))]">
+                    {project.category}
+                  </p>
+                  <h3 className="mt-2 text-xl font-semibold text-[hsl(var(--foreground))]">
+                    {project.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-[hsl(var(--muted-foreground))]">
+                    {project.subtitle}
+                  </p>
                 </div>
-
-                {/* Project Details Content */}
-                <div className="p-4 sm:p-6 md:p-8 lg:p-10">
-                  <div className="grid lg:grid-cols-2 gap-6 md:gap-8 lg:gap-12">
-
-                    {/* Features Section */}
-                    <div>
-                      <h4 className="text-lg md:text-xl lg:text-2xl font-bold text-gray-900 dark:text-white mb-4 md:mb-6 flex items-center gap-2 md:gap-3">
-                        <div className="p-1.5 md:p-2 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg md:rounded-xl">
-                          <Icon icon="solar:settings-bold" className="text-white w-[18px] h-[18px] md:w-6 md:h-6" />
-                        </div>
-                        <span>Key Features</span>
-                      </h4>
-                      <ul className="space-y-2.5 md:space-y-3">
-                        {project.features.map((feature, featureIndex) => (
-                          <motion.li
-                            key={featureIndex}
-                            initial={{ opacity: 0, x: -20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            transition={{ delay: featureIndex * 0.1 }}
-                            className="flex items-start gap-2.5 md:gap-3 text-gray-700 dark:text-gray-300"
-                          >
-                            <Icon
-                              icon="solar:check-circle-bold"
-                              className="text-green-500 mt-0.5 flex-shrink-0 w-4 h-4 md:w-5 md:h-5"
-                            />
-                            <span className="text-sm md:text-base leading-relaxed">{feature}</span>
-                          </motion.li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    {/* Deliverables Section */}
-                    <div className="mt-6 lg:mt-0">
-                      <h4 className="text-lg md:text-xl lg:text-2xl font-bold text-gray-900 dark:text-white mb-4 md:mb-6 flex items-center gap-2 md:gap-3">
-                        <div className="p-1.5 md:p-2 bg-gradient-to-r from-green-500 to-emerald-600 rounded-lg md:rounded-xl">
-                          <Icon icon="solar:delivery-bold" className="text-white w-[18px] h-[18px] md:w-6 md:h-6" />
-                        </div>
-                        <span>Deliverables</span>
-                      </h4>
-                      <ul className="space-y-2.5 md:space-y-3">
-                        {project.deliverables.map((deliverable, deliverableIndex) => (
-                          <motion.li
-                            key={deliverableIndex}
-                            initial={{ opacity: 0, x: -20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            transition={{ delay: deliverableIndex * 0.1 }}
-                            className="flex items-start gap-2.5 md:gap-3 text-gray-700 dark:text-gray-300"
-                          >
-                            <Icon
-                              icon="solar:box-bold"
-                              className="text-blue-500 mt-0.5 flex-shrink-0 w-4 h-4 md:w-5 md:h-5"
-                            />
-                            <span className="text-sm md:text-base leading-relaxed">{deliverable}</span>
-                          </motion.li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  {/* Tech Stack Section */}
-                  <div className="mt-6 md:mt-8 lg:mt-12 pt-6 md:pt-8 border-t border-gray-200/50 dark:border-gray-700/50">
-                    <h4 className="text-lg md:text-xl lg:text-2xl font-bold text-gray-900 dark:text-white mb-4 md:mb-6 flex items-center gap-2 md:gap-3">
-                      <div className="p-1.5 md:p-2 bg-gradient-to-r from-purple-500 to-pink-600 rounded-lg md:rounded-xl">
-                        <Icon icon="solar:code-bold" className="text-white w-[18px] h-[18px] md:w-6 md:h-6" />
-                      </div>
-                      <span>Technology Stack</span>
-                    </h4>
-                    <div className="flex flex-wrap gap-2 md:gap-3">
-                      {project.tech.map((tech, techIndex) => (
-                        <motion.span
-                          key={techIndex}
-                          initial={{ opacity: 0, scale: 0 }}
-                          whileInView={{ opacity: 1, scale: 1 }}
-                          transition={{ delay: techIndex * 0.05 }}
-                          whileHover={{ scale: 1.05, y: -2 }}
-                          className="px-2.5 py-1.5 md:px-4 md:py-2 bg-gradient-to-r from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-700 text-gray-700 dark:text-gray-300 rounded-lg md:rounded-xl text-xs md:text-sm font-medium border border-gray-200 dark:border-gray-600 hover:shadow-md md:hover:shadow-lg transition-all duration-200"
-                        >
-                          {tech}
-                        </motion.span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+                {project.live ? (
+                  <Link
+                    href={project.live}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[hsl(var(--border))] hover:bg-[hsl(var(--muted))]"
+                    aria-label={`Open ${project.title}`}
+                  >
+                    <Icon icon="solar:arrow-right-up-linear" width={18} height={18} />
+                  </Link>
+                ) : null}
               </div>
-            </motion.div>
-          ))}
-        </div>
 
-        {/* Call to Action */}
+              <p className="mt-4 text-sm leading-6 text-[hsl(var(--muted-foreground))]">
+                {project.description}
+              </p>
 
-        <motion.div
-          variants={itemVariants}
-          className="text-center mt-12 md:mt-16 lg:mt-20 px-4 mb-12"
-        >
-          <Link
-            href="#contact"
-          >
+              <div className="mt-4 flex flex-wrap gap-2">
+                {project.tech.map((tech) => (
+                  <span key={tech} className="chip">
+                    {tech}
+                  </span>
+                ))}
+              </div>
 
-            <motion.div
-              className="inline-flex items-center gap-2 md:gap-3 px-4 py-2.5 md:px-6 md:py-3 bg-gradient-to-r from-blue-500/10 to-purple-500/10 backdrop-blur-sm border border-blue-500/20 dark:border-purple-500/20 rounded-xl md:rounded-2xl"
-              whileHover={{ scale: 1.05 }}
-            >
-              <Icon icon="solar:programming-bold" className="text-blue-500 dark:text-purple-400 w-5 h-5 md:w-6 md:h-6" />
-              <span className="text-gray-700 dark:text-gray-300 font-medium text-sm md:text-base text-center">
-                Interested in working together? Let&apos;s create something amazing!
-              </span>
-            </motion.div>
-          </Link>
-        </motion.div>
-      </motion.div>
-    </motion.section>
+              <button
+                type="button"
+                className="mt-5 inline-flex items-center gap-2 self-start text-sm font-semibold text-[hsl(var(--accent))]"
+                aria-expanded={open}
+                onClick={() => setOpenTitle(open ? null : project.title)}
+              >
+                {open ? "Hide details" : "Show details"}
+                <Icon
+                  icon={open ? "solar:alt-arrow-up-linear" : "solar:alt-arrow-down-linear"}
+                  width={16}
+                  height={16}
+                />
+              </button>
+
+              {open ? (
+                <ul className="mt-4 space-y-3 border-t border-[hsl(var(--border))] pt-4">
+                  {project.points.map((point) => (
+                    <li
+                      key={point}
+                      className="flex gap-3 text-sm leading-6 text-[hsl(var(--foreground))]"
+                    >
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[hsl(var(--accent))]" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </article>
+          );
+        })}
+      </div>
+    </section>
   );
-} 
+}

@@ -1,190 +1,102 @@
 "use client";
 
+import { highlights, profile } from "@/data/portfolio";
 import { Icon } from "@iconify/react";
-import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import TypewriterRole from "./TypewriterRole";
+
+const socials = [
+  { href: profile.github, label: "GitHub", icon: "simple-icons:github" },
+  { href: profile.linkedin, label: "LinkedIn", icon: "simple-icons:linkedin" },
+  { href: `mailto:${profile.email}`, label: "Email", icon: "solar:letter-linear" },
+];
 
 export default function HeroSection() {
   return (
-    <div className="relative min-h-[100dvh] flex items-center justify-center">
-      {/* Subtle Background Pattern */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/5 dark:bg-blue-400/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/3 right-1/4 w-80 h-80 bg-purple-500/5 dark:bg-purple-400/10 rounded-full blur-3xl" />
+    <section id="top" className="border-b border-[hsl(var(--border))]">
+      <div className="container-page grid items-center gap-10 py-14 md:grid-cols-[1.2fr_0.8fr] md:py-20">
+        <div>
+          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-[hsl(var(--border))] bg-[hsl(var(--card))] px-3 py-1 text-sm text-[hsl(var(--muted-foreground))]">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+            {profile.availability}
+          </p>
+          <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-[hsl(var(--foreground))] sm:text-5xl">
+            {profile.name}
+          </h1>
+          <p className="mt-4 text-xl font-medium text-[hsl(var(--accent))] md:text-2xl">
+            {profile.title}
+            <span className="text-[hsl(var(--muted-foreground))]"> · {profile.headline}</span>
+          </p>
+          <p className="mt-5 max-w-2xl text-base leading-7 text-[hsl(var(--muted-foreground))] md:text-lg">
+            {profile.summary}
+          </p>
 
-        {/* Geometric Accents */}
-        <motion.div
-          className="absolute top-20 right-20 w-2 h-2 bg-blue-500/30 rounded-full"
-          animate={{ scale: [1, 1.5, 1], opacity: [0.3, 0.7, 0.3] }}
-          transition={{ duration: 4, repeat: Infinity }}
-        />
-        <motion.div
-          className="absolute bottom-32 left-16 w-1 h-1 bg-purple-500/40 rounded-full"
-          animate={{ scale: [1, 2, 1], opacity: [0.4, 0.8, 0.4] }}
-          transition={{ duration: 3, repeat: Infinity, delay: 1 }}
-        />
-        <motion.div
-          className="absolute top-1/2 left-10 w-1.5 h-1.5 bg-pink-500/35 rounded-full"
-          animate={{ scale: [1, 1.8, 1], opacity: [0.2, 0.6, 0.2] }}
-          transition={{ duration: 5, repeat: Infinity, delay: 2 }}
-        />
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#projects" className="btn-primary">
+              View projects
+            </a>
+            <a href="#contact" className="btn-secondary">
+              Contact
+            </a>
+            <a href={profile.cvPath} className="btn-secondary">
+              Download CV
+            </a>
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-center gap-4 text-sm text-[hsl(var(--muted-foreground))]">
+            <span className="inline-flex items-center gap-2">
+              <Icon icon="solar:map-point-linear" width={16} height={16} />
+              {profile.location}
+            </span>
+            <div className="flex items-center gap-2">
+              {socials.map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  target={item.href.startsWith("mailto:") ? undefined : "_blank"}
+                  rel={item.href.startsWith("mailto:") ? undefined : "noreferrer"}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--foreground))] transition hover:bg-[hsl(var(--muted))]"
+                  aria-label={item.label}
+                >
+                  <Icon icon={item.icon} width={18} height={18} />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="mx-auto w-full max-w-sm">
+          <div className="surface-card overflow-hidden p-3">
+            <Image
+              src="/ahmed_pic.png"
+              alt={`Portrait of ${profile.name}`}
+              width={640}
+              height={640}
+              className="aspect-square w-full rounded-xl object-cover"
+              priority
+            />
+            <div className="px-2 py-4">
+              <p className="text-sm font-semibold text-[hsl(var(--foreground))]">
+                {profile.title}
+              </p>
+              <p className="mt-1 text-sm text-[hsl(var(--muted-foreground))]">
+                M.Sc. High Integrity Systems · Frankfurt UAS
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <motion.section
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-        className="relative z-10 max-w-4xl mx-auto px-6 text-center -mb-8"
-      >
-        {/* Name */}
-        <motion.h1
-          className="text-5xl md:text-6xl font-bold mb-4"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.6 }}
-        >
-          <span className="bg-gradient-to-r from-gray-900 via-gray-700 to-gray-900 dark:from-white dark:via-gray-100 dark:to-white bg-clip-text text-transparent z-10">
-            Ahmed Tahir Shekhani
-          </span>
-        </motion.h1>
-
-        {/* Typewriter Role Component */}
-        <TypewriterRole />
-        <motion.div
-          className="flex justify-center mb-10"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.6 }}
-        >
-          <Image
-            src="/ahmed_pic.png"
-            alt="Professional Image"
-            width={192}
-            height={192}
-            className="w-40 h-40 md:w-48 md:h-48 rounded-full object-cover border-4 border-gray-300 dark:border-gray-700"
-          />
-        </motion.div>
-
-        {/* Social Links - keeping exactly the same */}
-        <motion.div
-          className="flex flex-wrap gap-3 justify-center mb-12"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.0 }}
-        >
-          {[
-            {
-              href: "https://github.com/ahmedtahirshekhani",
-              icon: "simple-icons:github",
-              label: "GitHub",
-              color: "hover:text-gray-900 dark:hover:text-white",
-            },
-            {
-              href: "https://www.linkedin.com/in/ahmedtahirshekhani2",
-              icon: "skill-icons:linkedin",
-              label: "LinkedIn",
-              color: "hover:text-blue-600",
-            },
-            {
-              href: "https://stackoverflow.com/users/12695074/ahmed-tahir-shekhani",
-              label: "Stack Overflow",
-              color: "hover:text-orange-600",
-              logo: "stackoverflow.png",
-            },
-            {
-              href: "mailto:ahmedtahir.developer@gmail.com",
-              icon: "material-icon-theme:email",
-              label: "Email",
-              color: "hover:text-green-600",
-            },
-          ].map((link) => (
-            <motion.div
-              key={link.label}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Link
-                target="_blank"
-                href={link.href}
-                className={`inline-flex items-center gap-2 px-4 py-2 bg-white/80 hover:bg-white dark:bg-gray-800/80 dark:hover:bg-gray-800 backdrop-blur-sm rounded-full text-sm transition-all duration-300 border border-gray-300/50 dark:border-gray-600/50 shadow-lg hover:shadow-xl ${link.color}`}
-              >
-                {link.icon ? (
-                  <Icon icon={link.icon} width={18} height={18} />
-                ) : link.logo ? (
-                  <Image
-                    src={`/logos/${link.logo}`}
-                    alt={link.label}
-                    width={18}
-                    height={18}
-                  />
-                ) : null}
-                {link.label}
-              </Link>
-            </motion.div>
+      <div className="border-t border-[hsl(var(--border))] bg-[hsl(var(--card)/0.6)]">
+        <div className="container-page grid grid-cols-2 gap-6 py-6 md:grid-cols-4">
+          {highlights.map((item) => (
+            <div key={item.label}>
+              <p className="text-lg font-semibold text-[hsl(var(--foreground))]">{item.value}</p>
+              <p className="mt-1 text-sm text-[hsl(var(--muted-foreground))]">{item.label}</p>
+            </div>
           ))}
-        </motion.div>
-
-        {/* Status
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 1.4 }}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-green-50/80 dark:bg-green-900/20 border border-green-200/50 dark:border-green-800/50 rounded-full backdrop-blur-sm"
-        >
-          <motion.div
-            className="w-2 h-2 bg-green-500 rounded-full"
-            animate={{ scale: [1, 1.4, 1] }}
-            transition={{ duration: 2, repeat: Infinity }}
-          />
-          <Link href="#contact">
-            <span className="text-green-700 dark:text-green-300 text-sm font-medium">
-              Available for projects
-            </span>
-          </Link>
-        </motion.div> */}
-      </motion.section>
-
-      {/* Scroll for more indicator
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.6, duration: 0.6 }}
-        className="hidden md:flex absolute bottom-20 left-0 right-0 justify-center pb-8 z-10"
-      >
-        <motion.button
-          onClick={() => {
-            const overviewSection = document.getElementById("overview");
-            if (overviewSection) {
-              overviewSection.scrollIntoView({
-                behavior: "smooth",
-                block: "start",
-              });
-            }
-          }}
-          className="flex flex-col items-center gap-2 text-gray-500 dark:text-gray-400 cursor-pointer hover:text-gray-700 dark:hover:text-gray-200 transition-colors duration-300"
-          animate={{ y: [0, -8, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          <span className="text-sm font-medium tracking-wide">
-            Scroll for more
-          </span>
-          <motion.div
-            animate={{ y: [0, 4, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <Icon
-              icon="mdi:chevron-down"
-              width={24}
-              height={24}
-              className="text-gray-400 dark:text-gray-500"
-            />
-          </motion.div>
-        </motion.button>
-      </motion.div> */}
-    </div>
+        </div>
+      </div>
+    </section>
   );
 }

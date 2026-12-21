@@ -1,11 +1,22 @@
-"use client";
+import { profile } from "@/data/portfolio";
 
 export default function Footer() {
   return (
-    <footer className="py-8 border-t border-gray-300/50 dark:border-gray-800/50">
-      <div className="text-center text-gray-600 dark:text-gray-400 text-sm">
-        <p>© 2025 Ahmed Tahir Shekhani</p>
+    <footer className="border-t border-[hsl(var(--border))]">
+      <div className="container-page flex flex-col gap-3 py-8 text-sm text-[hsl(var(--muted-foreground))] sm:flex-row sm:items-center sm:justify-between">
+        <p>© {new Date().getFullYear()} {profile.name}</p>
+        <div className="flex flex-wrap gap-4">
+          <a href={profile.github} target="_blank" rel="noreferrer" className="hover:text-[hsl(var(--foreground))]">
+            GitHub
+          </a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer" className="hover:text-[hsl(var(--foreground))]">
+            LinkedIn
+          </a>
+          <a href={`mailto:${profile.email}`} className="hover:text-[hsl(var(--foreground))]">
+            Email
+          </a>
+        </div>
       </div>
     </footer>
   );
-} 
+}
